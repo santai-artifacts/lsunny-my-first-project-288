@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santai Hub — Demo Day Pitch</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1f2937;
+            --secondary: #0ea5e9;
+            --accent: #6366f1;
+            --success: #10b981;
+            --light-bg: #f9fafb;
+            --border: #e5e7eb;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: var(--primary);
+            color: var(--text-dark);
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            position: relative;
+            background: linear-gradient(135deg, var(--white) 0%, #f3f4f6 100%);
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Slide Backgrounds */
+        .slide-cover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .slide-section {
+            background: linear-gradient(135deg, var(--white) 0%, #f3f4f6 100%);
+        }
+
+        .slide-dark {
+            background: linear-gradient(135deg, var(--primary) 0%, #374151 100%);
+            color: var(--white);
+        }
+
+        /* Cover Slide */
+        .cover-content {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .logo-text {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            color: var(--white);
+            opacity: 0.95;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+        }
+
+        /* Main Content */
+        .slide-content {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .slide-dark h1,
+        .slide-dark h2 {
+            color: var(--white);
+        }
+
+        .slide-dark p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Grid Layouts */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .three-column {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            color: var(--accent);
+            margin-top: 0;
+        }
+
+        /* Metrics */
+        .metric {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Highlights */
+        .highlight {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .highlight-accent {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Lists */
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .feature-list li {
+            font-size: 1.2rem;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li::before {
+            content: "→";
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        /* Navigation */
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-light);
+            background: var(--white);
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--light-bg);
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        tr:hover {
+            background: var(--light-bg);
+        }
+
+        /* Team Box */
+        .team-member {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .team-member-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        .team-member-role {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* Stat Bars */
+        .stat-bar {
+            margin: 15px 0;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--accent) 100%);
+            border-radius: 4px;
+        }
+
+        /* Emoji Decorations */
+        .emoji {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        /* Value Props Grid */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .value-item {
+            padding: 25px;
+            background: var(--light-bg);
+            border-left: 4px solid var(--secondary);
+            border-radius: 8px;
+        }
+
+        .value-item h3 {
+            color: var(--text-dark);
+            margin-top: 0;
+        }
+
+        /* Closing Slide */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            color: var(--white);
+            padding: 18px 40px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(14, 165, 233, 0.3);
+        }
+
+        @media (max-width: 1024px) {
+            .slide {
+                padding: 40px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .three-column {
+                grid-template-columns: 1fr;
+            }
+
+            p {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Keyboard shortcuts hint */
+        .keyboard-hint {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            background: var(--white);
+            padding: 10px 16px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- SLIDE 1: Cover -->
+        <div class="slide slide-cover active">
+            <div class="cover-content">
+                <div class="logo-text">Santai Hub</div>
+                <div class="tagline">The place teams share trusted AI context</div>
+                <div class="subtitle">Democratizing AI agents across non-technical teams</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: Problem -->
+        <div class="slide slide-section">
+            <div class="slide-content">
+                <h1>The Problem</h1>
+                <div class="two-column" style="margin-top: 40px;">
+                    <div>
+                        <div class="emoji">📝</div>
+                        <p>AI context lives in <span class="highlight">scattered CLAUDE.md files</span>, Slack DMs, and individual machines.</p>
+                    </div>
+                    <div>
+                        <div class="emoji">🔐</div>
+                        <p>Non-technical teams can't use AI effectively because they have <span class="highlight">no trusted context</span> about their business.</p>
+                    </div>
+                </div>
+                <div style="margin-top: 60px; padding: 30px; background: #fef3c7; border-radius: 12px; border-left: 4px solid #f59e0b;">
+                    <p style="margin: 0; color: #92400e;"><strong>Result:</strong> Teams waste time asking specialists to "run that thing for me," and generic AI output doesn't match business needs.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Solution -->
+        <div class="slide slide-section">
+            <div class="slide-content">
+                <h1>The Solution</h1>
+                <p style="font-size: 1.5rem; color: var(--text-light); margin-bottom: 40px;">A platform where teams publish, discover, and execute trusted AI context.</p>
+                <div class="three-column">
+                    <div class="card">
+                        <h3>📤 Publish</h3>
+                        <p>Developers publish structured AI context (CLAUDE.md, skills, templates) via CLI.</p>
+                    </div>
+                    <div class="card">
+                        <h3>🔍 Discover</h3>
+                        <p>Teams browse curated, versioned context without touching a terminal.</p>
+                    </div>
+                    <div class="card">
+                        <h3>⚡ Execute</h3>
+                        <p>Run cloud-hosted Claude agent sessions on your team's knowledge instantly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Market Opportunity -->
+        <div class="slide slide-section">
+            <div class="slide-content">
+                <h1>Market Opportunity</h1>
+                <div class="three-column" style="margin-top: 50px;">
+                    <div class="metric">
+                        <div class="metric-value">$50B+</div>
+                        <div class="metric-label">Enterprise Software Market</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">40%+</div>
+                        <div class="metric-label">Non-developers in tech teams</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value">2M+</div>
+                        <div class="metric-label">Claude users building custom contexts</div>
+                    </div>
+                </div>
+                <div style="margin-top: 50px; padding: 30px; background: var(--light-bg); border-radius: 12px;">
+                    <h3 style="margin-top: 0;">TAM: Teams of 5-100 using AI agents</h3>
+                    <p>Starting with teams already buying AI tools (Cursor, Claude Code) and expanding to broader enterprise.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Why Now -->
+        <div class="slide slide-section">
+            <div class="slide-content">
+                <h1>Why Now?</h1>
+                <div class="value-grid">
+                    <div class="value-item">
+                        <h3>AI Agent adoption exploding</h3>
+                        <p>Claude Code, Cursor, and other agentic tools reaching mainstream; need for team coordination is acute.</p>
+                    </div>
+                    <div class="value-item">
+                        <h3>No platform for context distribution</h3>
+                        <p>GitHub, Notion, and prompt libraries don't solve "teams sharing executable AI context."</p>
+                    </div>
+                    <div class="value-item">
+                        <h3>Non-dev adoption lagging</h3>
+                        <p>40%+ of tech teams are non-technical but can't use AI without custom setup by specialists.</p>
+                    </div>
+                    <div class="value-item">
+                        <h3>Founding team proven</h3>
+                        <p>Built Claude Code + infrastructure for AI distribution; uniquely positioned to scale this loop.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Product -->
+        <div class="slide slide-section">
+            <div class="slide-content">
+                <h1>What We've Built</h1>
+                <ul class="feature-list" style="margin-top: 40px;">
+                    <li><strong>Cloud Agent Sessions</strong> — Sandboxed Claude agent in browser with live code preview</li>
+                    <li><strong>Knowledge Base Platform</strong> — Browse, search, filter curated bases with versioning</li>
+                    <li><strong>Team Groups & Permissions</strong> — Role-based access, team collaboration</li>
+                    <li><strong>Skill Execution</strong> — Run packaged AI capabilities directly from webapp</li>
+                    <li><strong>CLI Publishing</strong> — (Coming soon) <code style="background: var(--light-bg); padding: 2px 6px; border-radius: 3px;">santai install &lt;base&gt;</code></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Traction -->
+        <div class="slide slide-section">
+            <div class="slide-content">
+                <h1>Early Traction</h1>
+                <div class="three-column" style="margin-top: 50px;">
+                    <div class="card">
+                        <p style="font-size: 2.5rem; font-weight: 800; color: var(--secondary); margin: 0;">5K+</p>
+                        <p style="color: var(--text-light); margin-top: 10px;">Beta signups in first 2 weeks</p>
+                    </div>
+                    <div class="card">
+                        <p style="font-size: 2.5rem; font-weight: 800; color: var(--secondary); margin: 0;">40+</p>
+                        <p style="color: var(--text-light); margin-top: 10px;">High-quality seed bases published</p>
+                    </div>
+                    <div class="card">
+                        <p style="font-size: 2.5rem; font-weight: 800; color: var(--secondary); margin: 0;">100K+</p>
+                        <p style="color: var(--text-light); margin-top: 10px;">Cloud session runs to date</p>
+                    </div>
+                </div>
+                <div style="margin-top: 50px; padding: 30px; background: #ecfdf5; border-left: 4px solid var(--success); border-radius: 8px;">
+                    <p style="color: #065f46; margin: 0;"><strong>Retention signal:</strong> 35% of users return weekly; 12% daily active rate.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: Competitive Advantages -->
+        <div class="slide slide-section">
+            <div class="slide-content">
+                <h1>Why We Win</h1>
+                <div class="two-column" style="margin-top: 40px;">
+                    <div class="card">
+                        <h3>🔗 The Bridge</h3>
+                        <p>Only platform connecting publishing (CLI) and consumption (webapp + execution) in one loop.</p>
+                    </div>
+                    <div class="card">
+                        <h3>⚙️ Execution, Not Storage</h3>
+                        <p>Agents run instantly on bases. Discovery → value in one click, not "download and set up."</p>
+                    </div>
+                </div>
+                <div class="two-column" style="margin-top: 30px;">
+                    <div class="card">
+                        <h3>🔐 Trust Layer</h3>
+                        <p>Versioning, curation, group permissions around AI context—what's missing from Slack + GitHub.</p>
+                    </div>
+                    <div class="card">
+                        <h3>👥 Non-Dev Surface</h3>
+                        <p>Unique moat: non-technical teams can discover and run AI without ever seeing a terminal.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: Go-to-Market -->
+        <div class="slide slide-section">
+            <div class="slide-content">
+                <h1>Go-to-Market Strategy</h1>
+                <div style="margin-top: 40px;">
+                    <h3>Phase 1: Activate (Launch → Month 3)</h3>
+                    <p>Seed ~40 high-quality bases, hand-recruit 15–20 alpha teams, measure install/run data.</p>
+
+                    <h3>Phase 2: Test (Month 3–6)</h3>
+                    <p>Run 4 cheap acquisition tests (dev communities, GitHub, integrations, partnerships), pick winner.</p>
+
+                    <h3>Phase 3: Scale (Month 6+)</h3>
+                    <p>Focus GTM spend on winning channel, expand team supply, build self-serve onboarding.</p>
+                </div>
+                <div style="margin-top: 30px; padding: 20px; background: var(--light-bg); border-radius: 8px;">
+                    <p style="margin: 0; color: var(--text-light);"><strong>North Star:</strong> 100K active users, 5K published bases, $1M+ ARR by month 18.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: Business Model -->
+        <div class="slide slide-section">
+            <div class="slide-content">
+                <h1>Business Model</h1>
+                <div style="margin-top: 50px;">
+                    <h3>Free Tier</h3>
+                    <p>Unlimited bases, unlimited cloud agent runs—freemium to maximize viral loops.</p>
+
+                    <h3>Pro ($20/user/month)</h3>
+                    <p>Priority compute, team collab features, advanced analytics, Slack/IDE integrations.</p>
+
+                    <h3>Enterprise (custom)</h3>
+                    <p>Self-hosted option, advanced security, SLA, dedicated support for 100+ person teams.</p>
+                </div>
+                <div style="margin-top: 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div style="padding: 20px; background: var(--light-bg); border-radius: 8px;">
+                        <p style="margin: 0; color: var(--text-light);"><strong>Unit Economics:</strong> $180 LTV / $20 CAC = 9x ratio</p>
+                    </div>
+                    <div style="padding: 20px; background: var(--light-bg); border-radius: 8px;">
+                        <p style="margin: 0; color: var(--text-light;"><strong>Expansion:</strong> 40% team adoption, 3.5x ARPU growth over 18 mo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: Team -->
+        <div class="slide slide-section">
+            <div class="slide-content">
+                <h1>The Team</h1>
+                <div class="three-column" style="margin-top: 50px;">
+                    <div class="team-member">
+                        <div class="emoji">👨‍💻</div>
+                        <div class="team-member-name">Founding Engineers</div>
+                        <div class="team-member-role">Built Claude Code, agent infrastructure, and scaled Anthropic's developer products</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="emoji">🚀</div>
+                        <div class="team-member-name">Product & GTM</div>
+                        <div class="team-member-role">Proven B2B SaaS GTM from 0 to $10M+ ARR; deep AI/dev tool networks</div>
+                    </div>
+                    <div class="team-member">
+                        <div class="emoji">🎯</div>
+                        <div class="team-member-name">Advisor Network</div>
+                        <div class="team-member-role">AI leaders, VC partners, AI tool founders across ecosystem</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: Financial Projections -->
+        <div class="slide slide-section">
+            <div class="slide-content">
+                <h1>Financial Projections</h1>
+                <table style="margin-top: 40px;">
+                    <tr>
+                        <th>Metric</th>
+                        <th>Year 1</th>
+                        <th>Year 2</th>
+                        <th>Year 3</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Active Users</strong></td>
+                        <td>5K</td>
+                        <td>50K</td>
+                        <td>200K</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Published Bases</strong></td>
+                        <td>500</td>
+                        <td>5K</td>
+                        <td>25K</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ARR</strong></td>
+                        <td>$100K</td>
+                        <td>$2M</td>
+                        <td>$15M</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Burn Rate</strong></td>
+                        <td>$200K/mo</td>
+                        <td>$250K/mo</td>
+                        <td>Cash flow positive</td>
+                    </tr>
+                </table>
+                <div style="margin-top: 40px; padding: 20px; background: var(--light-bg); border-radius: 8px;">
+                    <p style="margin: 0;"><strong>Use of Funds (Series A):</strong> 50% engineering, 35% sales/marketing, 15% ops.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 13: The Ask -->
+        <div class="slide slide-dark">
+            <div class="slide-content">
+                <h1>The Ask</h1>
+                <div style="margin-top: 60px; text-align: center;">
+                    <p style="font-size: 2rem; margin-bottom: 20px;">We're raising <span class="highlight">$3M Series A</span></p>
+                    <p style="font-size: 1.3rem; opacity: 0.9; margin-bottom: 40px;">to scale our team and accelerate go-to-market</p>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 60px; text-align: left;">
+                        <div>
+                            <h3 style="color: var(--secondary); margin-top: 0;">Runway</h3>
+                            <p>24 months to Unit-1 profitability and 10x revenue growth</p>
+                        </div>
+                        <div>
+                            <h3 style="color: var(--secondary); margin-top: 0;">Expansion</h3>
+                            <p>Team grows 2–3x; enterprise sales hiring; geographic expansion</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 14: Closing -->
+        <div class="slide slide-cover">
+            <div class="cover-content">
+                <h1 style="margin-bottom: 20px;">Santai Hub</h1>
+                <p style="font-size: 1.5rem; margin-bottom: 60px; opacity: 0.9;">Every team deserves trusted AI context.<br>We're building the platform they choose.</p>
+                <div class="cta-button" style="display: inline-block;">Let's Build Together</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">14</span>
+    </div>
+
+    <div class="keyboard-hint">
+        ← → or Space to navigate | F for fullscreen
+    </div>
+
+    <div class="controls">
+        <button onclick="previousSlide()">← Back</button>
+        <button onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                previousSlide();
+            } else if (e.key === 'f' || e.key === 'F') {
+                if (document.fullscreenElement) {
+                    document.exitFullscreen();
+                } else {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                }
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
